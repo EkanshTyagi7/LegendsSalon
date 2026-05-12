@@ -1,66 +1,134 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import CanvasSequence from "./components/CanvasSequence";
+import Navbar from "./components/Navbar";
+import { motion } from "framer-motion";
 
 export default function Home() {
+  const fadeUpVariant: any = {
+    hidden: { opacity: 0, y: 40 },
+    visible: { opacity: 1, y: 0, transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } }
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main style={{ position: "relative" }}>
+      <CanvasSequence />
+      <Navbar />
+
+      <div style={{ position: "relative", zIndex: 10, height: "500vh", width: "100%" }}>
+        {/* HERO INTRO (0-20%) */}
+        <section className="section-container mobile-center" style={{ alignItems: "center", textAlign: "center" }}>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.5, margin: "-100px" }}
+            variants={fadeUpVariant}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <h1 className="title-text hero-title cinematic-text">Luxury in Every Detail</h1>
+            <p className="sub-text" style={{ margin: "0 auto 1.5rem" }}>Where beauty, craftsmanship, and experience come together.</p>
+            <p className="support-text" style={{ margin: "0 auto" }}>Premium salon experiences designed around confidence, elegance, and self-expression.</p>
+          </motion.div>
+        </section>
+
+        {/* THE EXPERIENCE (20-40%) */}
+        <section className="section-container mobile-center" style={{ alignItems: "flex-start", textAlign: "left" }}>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.5 }}
+            variants={fadeUpVariant}
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <h2 className="title-text cinematic-text">Crafted Around You</h2>
+            <p className="sub-text">Every appointment is designed with precision, care, and artistry.</p>
+            <p className="support-text">From styling to color, every detail is tailored to your individuality.</p>
+          </motion.div>
+        </section>
+
+        {/* BEAUTY TRANSFORMATION (40-60%) */}
+        <section className="section-container mobile-center" style={{ alignItems: "flex-end", textAlign: "right" }}>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.5 }}
+            variants={fadeUpVariant}
+          >
+            <h2 className="title-text cinematic-text">Beauty in Motion</h2>
+            <p className="sub-text" style={{ marginLeft: "auto" }}>Luxury styling meets modern techniques in an atmosphere designed for transformation.</p>
+            <p className="support-text" style={{ marginLeft: "auto" }}>An immersive salon experience focused on comfort, confidence, and timeless beauty.</p>
+          </motion.div>
+        </section>
+
+        {/* ATMOSPHERE & ELEGANCE (60-80%) */}
+        <section className="section-container mobile-center" style={{ alignItems: "center", textAlign: "center" }}>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.5 }}
+            variants={fadeUpVariant}
+          >
+            <h2 className="title-text cinematic-text">More Than a Salon</h2>
+            <p className="sub-text" style={{ margin: "0 auto" }}>A refined beauty experience inspired by elegance, creativity, and modern luxury.</p>
+          </motion.div>
+        </section>
+
+        {/* FINAL CTA (80-100%) */}
+        <section className="section-container mobile-center" style={{ alignItems: "center", textAlign: "center" }}>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.5 }}
+            variants={fadeUpVariant}
+            className="cta-box"
+          >
+            <h2 className="title-text cta-title cinematic-text">Step Into Your Signature Look</h2>
+            <p className="sub-text" style={{ margin: "0 auto 3rem" }}>Luxury salon experiences designed to make every visit unforgettable.</p>
+            
+            <div className="cta-buttons">
+              <button style={{
+                backgroundColor: "var(--color-accent-gold)",
+                color: "#000",
+                border: "none",
+                padding: "1rem 2.5rem",
+                fontFamily: "var(--font-inter)",
+                fontSize: "0.9rem",
+                textTransform: "uppercase",
+                letterSpacing: "0.05em",
+                cursor: "pointer",
+                transition: "all 0.3s ease",
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 0 20px rgba(200, 169, 126, 0.5)'}
+              onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}
+              >
+                Book Your Appointment
+              </button>
+              
+              <button style={{
+                backgroundColor: "transparent",
+                color: "var(--color-text-primary)",
+                border: "1px solid rgba(244, 239, 232, 0.3)",
+                padding: "1rem 2.5rem",
+                fontFamily: "var(--font-inter)",
+                fontSize: "0.9rem",
+                textTransform: "uppercase",
+                letterSpacing: "0.05em",
+                cursor: "pointer",
+                transition: "all 0.3s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = 'var(--color-text-primary)';
+                e.currentTarget.style.backgroundColor = 'rgba(244, 239, 232, 0.05)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'rgba(244, 239, 232, 0.3)';
+                e.currentTarget.style.backgroundColor = 'transparent';
+              }}
+              >
+                Explore Services
+              </button>
+            </div>
+          </motion.div>
+        </section>
+      </div>
+    </main>
   );
 }
